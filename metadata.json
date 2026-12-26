@@ -1,0 +1,6 @@
+{
+  "name": "جواد آبادیان — وب‌سایت رسمی موسیقی",
+  "description": "پلتفرم رسمی پخش آنلاین، دانلود مستقیم آثار و ثبت نظرات شنوندگان جواد آبادیان با دیتابیس رایگان Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "Track": {
+      "title": "Track",
+      "description": "A published or draft song released by Javad Abadian with direct download link and metadata.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120, "description": "Song title in Persian." },
+        "titleEn": { "type": "string", "maxLength": 120, "description": "Song title in English / Latin script." },
+        "artist": { "type": "string", "minLength": 1, "maxLength": 100, "description": "Artist name." },
+        "category": { "type": "string", "enum": ["single", "album", "live"], "description": "Release category." },
+        "genre": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Musical genre label." },
+        "releaseYear": { "type": "number", "description": "Release year (Solar Hijri or Gregorian)." },
+        "duration": { "type": "string", "maxLength": 12, "pattern": "^[0-9]{1,2}:[0-9]{2}$", "description": "Track duration in MM:SS format." },
+        "audioUrl": { "type": "string", "maxLength": 1000, "description": "Direct MP3 stream and download URL." },
+        "coverUrl": { "type": "string", "maxLength": 1000, "description": "Album cover image URL." },
+        "lyrics": { "type": "string", "maxLength": 8000, "description": "Song lyrics." },
+        "lyricist": { "type": "string", "maxLength": 100, "description": "Lyricist credit." },
+        "composer": { "type": "string", "maxLength": 100, "description": "Composer credit." },
+        "arranger": { "type": "string", "maxLength": 100, "description": "Arranger credit." },
+        "description": { "type": "string", "maxLength": 1000, "description": "Short note about the song." },
+        "tags": { "type": "array", "description": "Up to 12 SEO keywords and tags for Google indexing." },
+        "seoTitle": { "type": "string", "maxLength": 120, "description": "Optimized SEO page title for this track." },
+        "seoDescription": { "type": "string", "maxLength": 220, "description": "Optimized meta description for this track." },
+        "published": { "type": "boolean", "description": "Whether the track is publicly visible." },
+        "likesCount": { "type": "number", "description": "Total likes count maintained atomically." },
+        "downloadsCount": { "type": "number", "description": "Total downloads count." },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "UID of the creator admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last update timestamp." }
+      },
+      "required": ["title", "artist", "category", "genre", "releaseYear", "duration", "audioUrl", "coverUrl", "lyrics", "lyricist", "composer", "arranger", "description", "published", "likesCount", "downloadsCount", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A listener comment and optional rating on a specific track.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "Parent track document ID." },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "UID of the commenter." },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Public display name of the commenter." },
+        "authorPhoto": { "type": "string", "maxLength": 500, "description": "Optional avatar URL." },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "Comment body." },
+        "rating": { "type": "number", "description": "Listener rating from 1 to 5." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["trackId", "authorId", "authorName", "authorPhoto", "text", "rating", "createdAt", "updatedAt"]
+    },
+    "TrackLike": {
+      "title": "TrackLike",
+      "description": "Per-user like marker synced atomically with track likesCount.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "Parent track document ID." },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "UID of the user who liked the track." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." }
+      },
+      "required": ["trackId", "userId", "createdAt"]
+    },
+    "GuestbookMessage": {
+      "title": "GuestbookMessage",
+      "description": "A public fan message left on the artist homepage.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "UID of the author." },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Display name." },
+        "authorPhoto": { "type": "string", "maxLength": 500, "description": "Optional avatar URL." },
+        "text": { "type": "string", "minLength": 1, "maxLength": 800, "description": "Message text." },
+        "visible": { "type": "boolean", "description": "Visibility flag moderated by admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." }
+      },
+      "required": ["authorId", "authorName", "authorPhoto", "text", "visible", "createdAt"]
+    },
+    "ArtistProfile": {
+      "title": "ArtistProfile",
+      "description": "Public artist biography and social links editable by the admin.",
+      "type": "object",
+      "properties": {
+        "artistName": { "type": "string", "minLength": 1, "maxLength": 100, "description": "Artist stage name." },
+        "tagline": { "type": "string", "maxLength": 200, "description": "Short hero lead line." },
+        "bio": { "type": "string", "maxLength": 3000, "description": "Full artist biography." },
+        "contactEmail": { "type": "string", "maxLength": 150, "description": "Public booking email." },
+        "instagram": { "type": "string", "maxLength": 200, "description": "Instagram handle or URL." },
+        "telegram": { "type": "string", "maxLength": 200, "description": "Telegram channel or URL." },
+        "youtube": { "type": "string", "maxLength": 200, "description": "YouTube channel URL." },
+        "portraitUrl": { "type": "string", "maxLength": 1000, "description": "Hero portrait URL." },
+        "studioUrl": { "type": "string", "maxLength": 1000, "description": "About studio image URL." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["artistName", "tagline", "bio", "contactEmail", "instagram", "telegram", "youtube", "portraitUrl", "studioUrl", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account info containing PII restricted strictly to the owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$", "description": "Firebase Auth UID." },
+        "displayName": { "type": "string", "maxLength": 100, "description": "User display name." },
+        "email": { "type": "string", "maxLength": 200, "description": "User email address (private)." },
+        "photoURL": { "type": "string", "maxLength": 500, "description": "User avatar URL." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/Track" },
+      "description": "Published songs and admin drafts for Javad Abadian."
+    },
+    "/tracks/{trackId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Listener comments under each track."
+    },
+    "/tracks/{trackId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/TrackLike" },
+      "description": "One-per-user like markers synced atomically with track likesCount."
+    },
+    "/guestbook/{messageId}": {
+      "schema": { "$ref": "#/entities/GuestbookMessage" },
+      "description": "Public fan messages and guestbook entries on the homepage."
+    },
+    "/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/ArtistProfile" },
+      "description": "Public artist biography and contact links (single document 'artist')."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated to each owner UID."
+    }
+  }
+}
